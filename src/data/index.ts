@@ -89,7 +89,7 @@ export const projects: Project[] = [
       "Platform berbagi cerita berbasis lokasi di mana setiap pengguna dapat berbagi pengalaman, momen, dan cerita mereka dari berbagai tempat di seluruh dunia. Jelajahi dan terhubung melalui narasi berbasis lokasi yang bermakna.",
     repoUrl: "https://github.com/ariqqfadhil/Bloxtory",
     demoUrl: "https://bloxtory.netlify.app/",
-    tags: ["React", "Location-Based", "Full-Stack", "Social"],
+    tags: ["JavaScript", "Location-Based", "Full-Stack", "Social"],
     logo: "/src/assets/bloxtory_logo.png",
   },
   {
@@ -116,5 +116,5 @@ export const projects: Project[] = [
 export const stats = [
   { value: "1+", label: "Tahun Pengalaman" },
   { value: "10+", label: "Proyek Selesai" },
-  { value: "9+", label: "Tech Stack" },
+  { value: "8+", label: "Tech Stack" },
 ];

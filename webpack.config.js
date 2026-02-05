@@ -27,7 +27,7 @@ module.exports = {
         use: ["style-loader", "css-loader", "postcss-loader"],
       },
       {
-        test: /\.(png|jpg|jpeg|svg|gif)$/i,
+        test: /\.(png|jpg|jpeg|svg|gif|pdf)$/i,
         type: "asset/resource",
       },
     ],

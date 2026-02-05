@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import { stats } from "../data";
+import cvFile from "../assets/CV_Muhammad_Ariq_Fadhil.pdf";
 
 interface AboutProps {
   darkMode: boolean;
 }
 
-// Simple hook to animate counting up when element enters viewport
 function useCountUp(target: string, duration: number = 1200) {
   const [count, setCount] = useState("0");
   const ref = useRef<HTMLDivElement>(null);
@@ -49,7 +49,7 @@ const StatCard: React.FC<{ value: string; label: string; darkMode: boolean }> = 
   return (
     <div
       ref={ref}
-      className="flex flex-col items-center p-5 rounded-2xl transition-all duration-300 hover:scale-110 hover:shadow-lg cursor-default"
+      className="flex flex-col items-center p-5 rounded-2xl transition-all duration-300 hover:scale-110 hover:shadow-xl cursor-default"
       style={{
         background: darkMode ? "rgba(255,255,255,0.05)" : "rgba(240,117,174,0.08)",
         border: darkMode ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(240,117,174,0.2)",
@@ -78,7 +78,6 @@ const About: React.FC<AboutProps> = ({ darkMode }) => {
       className="relative py-24 px-4 overflow-hidden"
       style={{ background: darkMode ? "#16162a" : "#fff" }}
     >
-      {/* Decorative blob */}
       <div
         className="absolute rounded-full opacity-30 blur-3xl pointer-events-none"
         style={{
@@ -91,8 +90,7 @@ const About: React.FC<AboutProps> = ({ darkMode }) => {
       />
 
       <div className="max-w-4xl mx-auto relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-14">
+        <header className="text-center mb-14">
           <span
             className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-4"
             style={{
@@ -109,9 +107,8 @@ const About: React.FC<AboutProps> = ({ darkMode }) => {
           >
             Who am I?
           </h2>
-        </div>
+        </header>
 
-        {/* Description */}
         <div className="space-y-4 text-center max-w-2xl mx-auto mb-12">
           <p
             className="text-base sm:text-lg leading-relaxed"
@@ -137,28 +134,41 @@ const About: React.FC<AboutProps> = ({ darkMode }) => {
           </p>
         </div>
 
-        {/* Stats */}
         <div className="grid grid-cols-3 gap-4 sm:gap-6 max-w-lg mx-auto mb-12">
           {stats.map((stat) => (
             <StatCard key={stat.label} value={stat.value} label={stat.label} darkMode={darkMode} />
           ))}
         </div>
 
-        {/* CV Download Button (placeholder) */}
+        {/* CV Download Button - Now Active */}
         <div className="text-center">
-          <button
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-base transition-all duration-300 hover:scale-105 cursor-not-allowed opacity-70"
+          <a
+            href={cvFile}
+            download="CV_Muhammad_Ariq_Fadhil.pdf"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-base transition-all duration-300 hover:scale-110 hover:shadow-2xl cursor-pointer"
             style={{
-              background: darkMode ? "rgba(247,219,145,0.15)" : "rgba(247,219,145,0.25)",
-              color: darkMode ? "#F7DB91" : "#b08a00",
-              border: "2px dashed #F7DB91",
+              background: "linear-gradient(135deg, #F075AE, #9BC264)",
+              color: "#fff",
+              boxShadow: "0 4px 20px rgba(240,117,174,0.4)",
             }}
-            title="CV coming soon!"
-            disabled
+            aria-label="Download CV"
           >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
             Download CV
-            <span className="text-xs font-normal opacity-70">(Coming Soon)</span>
-          </button>
+          </a>
         </div>
       </div>
     </section>
